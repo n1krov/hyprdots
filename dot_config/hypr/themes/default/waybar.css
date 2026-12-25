@@ -21,8 +21,8 @@ window#waybar {
     background: @bg_rgba;
     color: @text_main;
     border-radius: 12px;
-    padding: 0 14px;
-    margin: 4px 4px;
+    padding: 0 10px;
+    margin: 4px 2px;
     border: 1px solid @accent_rgba;
     transition: all 0.25s ease;
 }

@@ -1,8 +1,9 @@
 {
     "cpu": {
-        "interval": 10,
+        "interval": 3,
         "format": " {usage}%",
-        "max-length": 10,
+        "tooltip": true,
+        "tooltip-format": "CPU: {usage}% ({avg_frequency} GHz)",
         "on-click": "kitty -e btop"
     }
 }

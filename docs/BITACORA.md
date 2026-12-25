@@ -5,28 +5,28 @@
 
 ## Estado actual
 
-- **Última actualización:** 2026-12-25 17:18:51 -03
+- **Última actualización:** 2026-12-25 17:33:58 -03
 - **Rama:** `master`
-- **Sincronización:** `origin/master` (adelante: 4, atrás: 0)
+- **Sincronización:** `origin/master` (adelante: 1, atrás: 0)
 
 ## Último commit (`HEAD`)
 
-- **Fecha:** 2026-12-25 17:18:51 -0300
+- **Fecha:** 2026-12-25 17:33:58 -0300
 - **Autor:** n1krov <lautarorobales31@gmail.com>
-- **Asunto:** fix(waybar): garantizar contraste WCAG en colores dinámicos de Wallust
+- **Asunto:** fix(waybar): quitar max-length en cpu/memory y ajustar espacio para evitar puntos suspensivos
 
 **Archivos tocados:**
 
-- `M` `dot_config/hypr/scripts/executable_change_wallpaper.sh`
-- `A` `dot_config/hypr/scripts/executable_fix_wallust_contrast.py`
-- `M` `dot_config/hypr/scripts/executable_switch_theme.sh`
+- `M` `dot_config/hypr/themes/default/waybar-config.jsonc`
 - `M` `dot_config/hypr/themes/default/waybar.css`
-- `M` `dot_config/hypr/themes/hacker/waybar.css`
-- `M` `dot_config/wallust/templates/waybar.css`
-- `M` `dot_config/wallust/wallust.toml`
+- `M` `dot_config/waybar/config.jsonc`
+- `M` `dot_config/waybar/modules/cpu.jsonc`
+- `M` `dot_config/waybar/modules/memory.jsonc`
+- `M` `dot_config/waybar/modules/network.jsonc`
 
 ## Historial reciente (anteriores a `HEAD`)
 
+- `8770fad` (2026-12-25) — fix(waybar): garantizar contraste WCAG en colores dinámicos de Wallust
 - `10d9cb3` (2026-12-25) — fix(hacker): afinar bordes de ventanas estilo hyprland con micro-redondeo
 - `c4f12bf` (2026-12-25) — feat: rediseñar tema hacker con HUD pentest, Kitty/Dunst/Hyprlock y wallpaper táctico
 - `8d716b4` (2026-12-25) — feat: agregar sistema modular de temas (default y hacker) con selector wofi, CLI hypr-theme y Waybar
@@ -41,7 +41,6 @@
 - `c2d4503` (2026-05-07) — hyprlock> keybind
 - `49dc48b` (2026-05-06) — mejora: hyprlock en vez de swaylock por bugs
 - `a170e9f` (2026-05-05) — mejora waybar
-- `aca090a` (2026-05-05) — modif readme
 
 ## Documentos en `docs/`
 
