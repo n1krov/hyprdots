@@ -1,6 +1,6 @@
-# wallust 3.0+ configuration
+# wallust 4.0+ configuration
 backend = "full"
-color_space = "lab"
+palette = "salience"
 threshold = 20
 
 [templates]

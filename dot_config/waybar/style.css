@@ -34,7 +34,7 @@ window#waybar {
 
 /* Workspaces */
 #workspaces button {
-    color: @subtext0;
+    color: @color7;
     padding: 0 6px;
     margin: 4px 2px;
     border-radius: 8px;
