@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec "$HOME/.config/hypr/scripts/switch_theme.sh" "$@"

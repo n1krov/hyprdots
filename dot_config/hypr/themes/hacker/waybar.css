@@ -1,0 +1,125 @@
+/* Tema: hacker (RedTeam // Hacker) — paleta bloqueada, no usa Wallust */
+
+@define-color bg_void rgba(9, 9, 11, 0.94);
+@define-color bg_panel #121216;
+@define-color bg_elevated #1f060c;
+@define-color red_neon #ff003c;
+@define-color red_crimson #cc0030;
+@define-color red_border rgba(255, 0, 60, 0.45);
+@define-color red_dim rgba(255, 0, 60, 0.16);
+@define-color amber_warn #ff5500;
+@define-color fg_bright #f4f4f5;
+@define-color fg_muted #8b7a80;
+
+* {
+    font-family: "Hack Nerd Font", monospace;
+    font-size: 12px;
+    font-weight: bold;
+    min-height: 0;
+}
+
+window#waybar {
+    background: @bg_void;
+    color: @fg_bright;
+    border-bottom: 2px solid @red_neon;
+    border-radius: 0px;
+}
+
+/* Módulos: bloques planos tipo HUD */
+.modules-left > widget > *,
+.modules-center > widget > *,
+.modules-right > widget > * {
+    background: @bg_panel;
+    color: @fg_bright;
+    border-radius: 0px;
+    padding: 0 12px;
+    margin: 3px 3px;
+    border: 1px solid @red_border;
+    border-left: 2px solid @red_neon;
+    transition: all 0.12s ease;
+}
+
+.modules-left > widget > *:hover,
+.modules-center > widget > *:hover,
+.modules-right > widget > *:hover {
+    background: @red_neon;
+    color: #09090b;
+    border-color: @red_neon;
+}
+
+/* Selector de tema (badge) */
+#custom-theme {
+    background: @bg_elevated;
+    color: @red_neon;
+    border: 1px solid @red_neon;
+    border-left: 3px solid @red_neon;
+    text-shadow: 0 0 6px rgba(255, 0, 60, 0.65);
+}
+
+#custom-theme:hover {
+    background: @red_neon;
+    color: #09090b;
+    text-shadow: none;
+}
+
+/* Workspaces */
+#workspaces {
+    padding: 0 4px;
+}
+
+#workspaces button {
+    border-radius: 0px;
+    color: @fg_muted;
+    padding: 0 7px;
+    margin: 2px 1px;
+    border: 1px solid transparent;
+    transition: all 0.12s ease;
+}
+
+#workspaces button:hover {
+    background: @red_dim;
+    color: @fg_bright;
+    border: 1px solid @red_border;
+}
+
+#workspaces button.active {
+    background: @red_neon;
+    color: #09090b;
+    box-shadow: 0 0 8px rgba(255, 0, 60, 0.55);
+}
+
+#workspaces button.urgent {
+    background: @amber_warn;
+    color: #09090b;
+}
+
+/* Reloj */
+#clock {
+    color: @red_neon;
+    background: @bg_elevated;
+    border: 1px solid @red_neon;
+    border-left: 3px solid @red_neon;
+    border-right: 3px solid @red_neon;
+}
+
+/* Estado del sistema */
+#network { color: @fg_bright; }
+#network.disconnected { color: @red_neon; }
+#pulseaudio { color: @fg_bright; }
+#pulseaudio.muted { color: @red_neon; }
+#backlight { color: @fg_bright; }
+#cpu { color: @red_neon; }
+#memory { color: @red_neon; }
+#power-profiles-daemon { color: @amber_warn; }
+#battery { color: @fg_bright; }
+#battery.warning { color: @amber_warn; }
+
+#battery.critical:not(.charging) {
+    background: @red_neon;
+    color: #09090b;
+}
+
+/* Tray */
+#tray {
+    padding: 0 10px;
+}

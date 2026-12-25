@@ -3,7 +3,29 @@ set -euo pipefail
 
 DIR="$HOME/.config/hypr/wallpapers"
 CACHE_DIR="$HOME/.cache/wallust"
+THEME_CACHE="$HOME/.cache/hypr-theme"
+THEMES_DIR="$HOME/.config/hypr/themes"
+SWITCH_SCRIPT="$HOME/.config/hypr/scripts/switch_theme.sh"
 mkdir -p "$CACHE_DIR"
+
+# Inicializar caché del tema activo si falta
+if [[ ! -f "$THEME_CACHE/waybar.css" && -x "$SWITCH_SCRIPT" ]]; then
+    "$SWITCH_SCRIPT" --init || true
+fi
+
+# Leer tema activo y su metadata
+THEME="default"
+if [[ -f "$THEME_CACHE/current" ]]; then
+    THEME="$(head -n 1 "$THEME_CACHE/current" 2>/dev/null || true)"
+    THEME="${THEME//[[:space:]]/}"
+    [[ "$THEME" =~ ^[A-Za-z0-9_-]+$ ]] || THEME="default"
+fi
+WALLUST_MODE="dynamic"
+WALLPAPER_SUBDIR=""
+if [[ -f "$THEMES_DIR/$THEME/meta.env" ]]; then
+    # shellcheck disable=SC1090
+    source "$THEMES_DIR/$THEME/meta.env"
+fi
 
 # Asegurar que awww-daemon esté corriendo
 if ! pgrep -x awww-daemon >/dev/null 2>&1; then
@@ -12,18 +34,34 @@ if ! pgrep -x awww-daemon >/dev/null 2>&1; then
     sleep 0.5
 fi
 
+IMG_EXPR=( \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.gif" -o -iname "*.webp" \) )
+
+find_pics() {
+    local depth_args=("$@")
+    mapfile -d '' -t PICS < <(
+        find "${depth_args[@]}" -type f "${IMG_EXPR[@]}" -print0
+    )
+}
+
 # Buscar imágenes de forma segura (soporta espacios en nombres)
 PICS=()
 if [[ -d "$DIR" ]]; then
-    mapfile -d '' -t PICS < <(
-        find "$DIR" -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.gif" -o -iname "*.webp" \) -print0
-    )
+    if [[ -n "$WALLPAPER_SUBDIR" && -d "$DIR/$WALLPAPER_SUBDIR" ]]; then
+        find_pics "$DIR/$WALLPAPER_SUBDIR"
+    fi
+    if [[ ${#PICS[@]} -eq 0 && -z "$WALLPAPER_SUBDIR" ]]; then
+        # Tema sin subcarpeta: priorizar raíz (no mezclar con wallpapers/<otro-tema>/)
+        find_pics "$DIR" -maxdepth 1
+    fi
+    if [[ ${#PICS[@]} -eq 0 ]]; then
+        find_pics "$DIR"
+    fi
 fi
 
 # Si no hay wallpapers, generar paleta fallback para que Waybar no falle
 if [[ ${#PICS[@]} -eq 0 ]]; then
     echo "Aviso: no se encontraron wallpapers en $DIR" >&2
-    if [[ ! -f "$CACHE_DIR/waybar.css" ]]; then
+    if [[ "$WALLUST_MODE" == "dynamic" && ! -f "$CACHE_DIR/waybar.css" ]]; then
         wallust -s theme Catppuccin-Macchiato >/dev/null 2>&1 || true
     fi
     pkill -SIGUSR2 waybar 2>/dev/null || true
@@ -32,8 +70,10 @@ fi
 
 RANDOM_PIC="${PICS[RANDOM % ${#PICS[@]}]}"
 
-# 1. Generar paleta dinámica con wallust (ignora errores si una imagen falla al parsear)
-wallust run "$RANDOM_PIC" || true
+# 1. Generar paleta dinámica con wallust (solo en temas dinámicos)
+if [[ "$WALLUST_MODE" == "dynamic" ]]; then
+    wallust run "$RANDOM_PIC" || true
+fi
 
 # 2. Cambiar fondo con awww
 awww img "$RANDOM_PIC" --transition-type random --transition-step 90 --transition-fps 60

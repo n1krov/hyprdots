@@ -64,6 +64,8 @@ Esquema general: `SUPER` para gestión de ventanas, layouts, workspaces y shell;
 - `ALT + F`: Navegador (Firefox)
 - `ALT + L`: Bloquear pantalla (Hyprlock)
 - `ALT + B`: Cambiar wallpaper (dinámico con Wallust + `awww`)
+- `ALT + T`: Selector de temas (Wofi)
+- `ALT + SHIFT + T`: Pasar al siguiente tema
 
 ### Gestión de Ventanas y Workspaces
 - `SUPER + hjkl` o `SUPER + flechas`: Cambiar el foco
@@ -89,6 +91,29 @@ Se guardan en `~/Pictures/Screenshots` y se copian al portapapeles.
 - `XF86AudioRaiseVolume` / `XF86AudioLowerVolume` / `XF86AudioMute`: Volumen (`wpctl`)
 - `XF86AudioMicMute`: Silenciar micrófono (`wpctl`)
 - `XF86MonBrightnessUp` / `XF86MonBrightnessDown`: Brillo (`brightnessctl`)
+
+---
+
+## 🎭 Sistema de Temas
+
+Los temas viven en `~/.config/hypr/themes/<tema>/` (`hypr.lua`, `waybar.css`, `wofi.css`, `meta.env`) y cambian Hyprland, Waybar y Wofi en vivo.
+
+| Tema | Estilo |
+|------|--------|
+| `default` | Dynamic Glass: píldoras redondeadas, colores dinámicos de Wallust |
+| `hacker` | RedTeam: HUD rojo carmesí/negro, esquinas filosas, animaciones rápidas (paleta fija, sin Wallust) |
+
+```bash
+hypr-theme               # abre el selector (Wofi)
+hypr-theme hacker        # aplica el tema hacker
+hypr-theme default       # vuelve al tema por defecto
+hypr-theme --next        # siguiente tema
+hypr-theme --list        # lista los temas (* = activo)
+```
+
+También se puede cambiar con `ALT + T` / `ALT + SHIFT + T` o desde el módulo `custom/theme` de la Waybar (click = selector, click derecho = siguiente).
+
+Opcional: poner fondos dedicados del modo hacker en `~/.config/hypr/wallpapers/hacker/`. Para crear un tema nuevo basta con agregar otra carpeta en `themes/` con `hypr.lua` y `waybar.css`.
 
 ---
 

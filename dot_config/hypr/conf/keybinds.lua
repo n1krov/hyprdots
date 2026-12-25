@@ -21,6 +21,8 @@ return function(programs)
     hl.bind("ALT + E", hl.dsp.exec_cmd(programs.fileManager))
     hl.bind("ALT + F", hl.dsp.exec_cmd(programs.browser))
     hl.bind("ALT + L", hl.dsp.exec_cmd("hyprlock"))
+    hl.bind("ALT + T",         hl.dsp.exec_cmd("~/.config/hypr/scripts/switch_theme.sh --menu"))
+    hl.bind("ALT + SHIFT + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/switch_theme.sh --next"))
 
     -- Capturas (Hyprshot) y recarga de Waybar
     hl.bind("PRINT",                       hl.dsp.exec_cmd("hyprshot -m output -o ~/Pictures/Screenshots"))

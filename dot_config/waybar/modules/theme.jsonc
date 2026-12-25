@@ -1,0 +1,10 @@
+{
+    "custom/theme": {
+        "exec": "~/.config/hypr/scripts/switch_theme.sh --waybar",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 8,
+        "on-click": "~/.config/hypr/scripts/switch_theme.sh --menu",
+        "on-click-right": "~/.config/hypr/scripts/switch_theme.sh --next"
+    }
+}

@@ -1,0 +1,62 @@
+/* Wofi — tema hacker (RedTeam // Hacker) */
+* {
+    font-family: "Hack Nerd Font", monospace;
+    font-size: 14px;
+}
+
+window {
+    margin: 0px;
+    background-color: #09090b;
+    border: 2px solid #ff003c;
+    border-radius: 0px;
+}
+
+#outer-box {
+    margin: 8px;
+    background-color: transparent;
+}
+
+#input {
+    margin: 6px;
+    padding: 8px 12px;
+    color: #f4f4f5;
+    background-color: #14090d;
+    border: none;
+    border-bottom: 2px solid #ff003c;
+    border-radius: 0px;
+    box-shadow: none;
+}
+
+#input:focus {
+    border-bottom: 2px solid #ff2a55;
+}
+
+#scroll {
+    margin: 4px 6px;
+}
+
+#inner-box {
+    background-color: transparent;
+}
+
+#entry {
+    padding: 8px 12px;
+    margin: 2px 0px;
+    border-radius: 0px;
+    color: #f4f4f5;
+    background-color: transparent;
+}
+
+#entry:selected {
+    background-color: #ff003c;
+    outline: none;
+}
+
+#entry:selected #text {
+    color: #09090b;
+    font-weight: bold;
+}
+
+#text {
+    color: inherit;
+}

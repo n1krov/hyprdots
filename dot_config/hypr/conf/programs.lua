@@ -4,6 +4,6 @@
 return {
     terminal    = "kitty",
     fileManager = "dolphin",
-    menu        = "wofi --show drun",
+    menu        = "sh -c 'if [ -f \"$HOME/.cache/hypr-theme/wofi.css\" ]; then exec wofi --show drun --style \"$HOME/.cache/hypr-theme/wofi.css\"; else exec wofi --show drun; fi'",
     browser     = "firefox",
 }

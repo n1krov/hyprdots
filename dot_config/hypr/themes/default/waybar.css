@@ -1,0 +1,84 @@
+@import "../wallust/waybar.css";
+
+/* Tema: default (Dynamic Glass) — colores dinámicos de Wallust */
+
+* {
+    font-family: "Hack Nerd Font", "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @foreground;
+}
+
+/* Estilo Elegante Grisáceo Adaptable */
+.modules-left > widget > *,
+.modules-center > widget > *,
+.modules-right > widget > * {
+    background: @bg_rgba;
+    border-radius: 12px;
+    padding: 0 16px;
+    margin: 4px 4px;
+    border: 1px solid @accent_rgba;
+    transition: all 0.3s ease;
+}
+
+.modules-left > widget > *:hover,
+.modules-center > widget > *:hover,
+.modules-right > widget > *:hover {
+    background: @color4;
+    color: @background;
+}
+
+/* Workspaces */
+#workspaces button {
+    color: @color7;
+    padding: 0 6px;
+    margin: 4px 2px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+#workspaces button:hover {
+    background: @accent_hover;
+    color: @foreground;
+}
+
+#workspaces button.active {
+    background: @color4;
+    color: @background;
+}
+
+#workspaces button.urgent {
+    background: @color1;
+    color: @foreground;
+}
+
+/* Selector de tema */
+#custom-theme {
+    color: @color4;
+    padding: 0 12px;
+}
+
+/* Módulos con colores dinámicos */
+#clock { color: @color4; }
+#pulseaudio { color: @color3; }
+#pulseaudio.muted { color: @color1; }
+#network { color: @color6; }
+#network.disconnected { color: @color1; }
+#backlight { color: @color5; }
+#battery { color: @color2; }
+#battery.warning { color: @color3; }
+#battery.critical:not(.charging) { color: @color1; }
+
+#cpu { color: @color4; }
+#memory { color: @color5; }
+#power-profiles-daemon { color: @color3; }
+
+/* Tray */
+#tray {
+    padding: 0 10px;
+}

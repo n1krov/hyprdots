@@ -8,6 +8,7 @@
     "margin-right": 6,
     "exclusive": true,
     "include": [
+        "~/.config/waybar/modules/theme.jsonc",
         "~/.config/waybar/modules/workspaces.jsonc",
         "~/.config/waybar/modules/clock.jsonc",
         "~/.config/waybar/modules/cpu.jsonc",
@@ -20,6 +21,7 @@
         "~/.config/waybar/modules/power.jsonc"
     ],
     "modules-left": [
+        "custom/theme",
         "hyprland/workspaces"
     ],
     "modules-center": [
