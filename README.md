@@ -96,12 +96,12 @@ Se guardan en `~/Pictures/Screenshots` y se copian al portapapeles.
 
 ## 🎭 Sistema de Temas
 
-Los temas viven en `~/.config/hypr/themes/<tema>/` (`hypr.lua`, `waybar.css`, `wofi.css`, `meta.env`) y cambian Hyprland, Waybar y Wofi en vivo.
+Los temas viven en `~/.config/hypr/themes/<tema>/` (`hypr.lua`, `waybar.css`, `waybar-config.jsonc`, `wofi.css`, `kitty.conf`, `dunstrc`, `hyprlock.conf`, `meta.env`) y cambian **todo el escritorio en vivo** (Hyprland, Waybar y su layout, Wofi, Kitty, Dunst, Hyprlock y wallpaper).
 
 | Tema | Estilo |
 |------|--------|
-| `default` | Dynamic Glass: píldoras redondeadas, colores dinámicos de Wallust |
-| `hacker` | RedTeam: HUD rojo carmesí/negro, esquinas filosas, animaciones rápidas (paleta fija, sin Wallust) |
+| `default` | Dynamic Glass: barra flotante con píldoras redondeadas, colores dinámicos de Wallust |
+| `hacker` | RedTeam: barra full-width plana en obsidiana y rojo sangre, workspaces `01..05`, módulos **VPN / Target / IP local**, Kitty/Dunst/Hyprlock coordinados y wallpaper táctico oscuro |
 
 ```bash
 hypr-theme               # abre el selector (Wofi)
@@ -109,11 +109,14 @@ hypr-theme hacker        # aplica el tema hacker
 hypr-theme default       # vuelve al tema por defecto
 hypr-theme --next        # siguiente tema
 hypr-theme --list        # lista los temas (* = activo)
+
+hypr-target 10.10.11.42 box   # fija la IP/nombre del objetivo en Waybar
+hypr-target clear             # limpia el objetivo
 ```
 
-También se puede cambiar con `ALT + T` / `ALT + SHIFT + T` o desde el módulo `custom/theme` de la Waybar (click = selector, click derecho = siguiente).
+También se puede cambiar con `ALT + T` / `ALT + SHIFT + T` o desde el botón de tema a la izquierda de la Waybar (click = selector, click derecho = siguiente). En el modo `hacker`, click en **VPN** o **IP local** copia la IP al portapapeles; click izq en **Target** copia la IP y click der abre el input rápido.
 
-Opcional: poner fondos dedicados del modo hacker en `~/.config/hypr/wallpapers/hacker/`. Para crear un tema nuevo basta con agregar otra carpeta en `themes/` con `hypr.lua` y `waybar.css`.
+Opcional: poner fondos dedicados del modo hacker en `~/.config/hypr/wallpapers/hacker/`. Si esa carpeta está vacía o no existe, se genera automáticamente un wallpaper táctico oscuro/rojo en `~/.cache/hypr-theme/hacker_wallpaper.png`. Para crear un tema nuevo basta con agregar otra carpeta en `themes/` con `hypr.lua` y `waybar.css`.
 
 ---
 

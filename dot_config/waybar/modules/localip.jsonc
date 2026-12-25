@@ -1,0 +1,9 @@
+{
+    "custom/localip": {
+        "exec": "~/.config/hypr/scripts/waybar_localip.sh --waybar",
+        "return-type": "json",
+        "interval": 5,
+        "on-click": "~/.config/hypr/scripts/waybar_localip.sh --copy",
+        "on-click-right": "nm-connection-editor"
+    }
+}

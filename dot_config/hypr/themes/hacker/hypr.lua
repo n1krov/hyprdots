@@ -1,16 +1,16 @@
 -- ------------------------------------------------------------------------------
 -- TEMA: hacker (RedTeam // Hacker)
--- Esquinas filosas, bordes rojo carmesí/neón y animaciones secas y rápidas
+-- Esquinas filosas, bordes rojo sangre real y animaciones secas y rápidas
 -- ------------------------------------------------------------------------------
 hl.config({
     general = {
-        gaps_in     = 2,
-        gaps_out    = 4,
+        gaps_in     = 3,
+        gaps_out    = 6,
         border_size = 2,
 
         col = {
-            active_border   = { colors = { "rgba(ff003cff)", "rgba(8a001eff)", "rgba(ff2a55ff)" }, angle = 45 },
-            inactive_border = "rgba(3a0d16cc)",
+            active_border   = { colors = { "rgba(dc2626ee)", "rgba(5c0a0aee)", "rgba(b91c1cee)" }, angle = 45 },
+            inactive_border = "rgba(261012cc)",
         },
 
         layout = "dwindle",
@@ -23,10 +23,10 @@ hl.config({
 
         shadow = {
             enabled        = true,
-            range          = 10,
+            range          = 14,
             render_power   = 3,
-            color          = "rgba(ff003c55)",
-            color_inactive = "rgba(000000aa)",
+            color          = "rgba(dc262638)",
+            color_inactive = "rgba(000000cc)",
         },
 
         blur = {
@@ -59,3 +59,10 @@ hl.animation({ leaf = "border",      enabled = true, speed = 5, bezier = "defaul
 hl.animation({ leaf = "borderangle", enabled = true, speed = 6, bezier = "default" })
 hl.animation({ leaf = "fade",        enabled = true, speed = 3, bezier = "default" })
 hl.animation({ leaf = "workspaces",  enabled = true, speed = 3, bezier = "hackerSnap", style = "slide" })
+
+-- Opacidad de terminal para este tema
+hl.window_rule({
+    name    = "kitty-opacity",
+    match   = { class = "^(kitty)$" },
+    opacity = "0.95 0.92",
+})

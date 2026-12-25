@@ -1,0 +1,30 @@
+# Dunst — tema default (Dynamic Glass)
+[global]
+    font = Hack Nerd Font 10
+    corner_radius = 10
+    frame_width = 2
+    frame_color = "#8aadf4"
+    separator_color = frame
+    padding = 12
+    horizontal_padding = 14
+    offset = 12x12
+    origin = top-right
+    timeout = 5
+
+[urgency_low]
+    background = "#1e2030"
+    foreground = "#cad3f5"
+    frame_color = "#5b6078"
+    timeout = 3
+
+[urgency_normal]
+    background = "#1e2030"
+    foreground = "#cad3f5"
+    frame_color = "#8aadf4"
+    timeout = 5
+
+[urgency_critical]
+    background = "#1e2030"
+    foreground = "#ed8796"
+    frame_color = "#ed8796"
+    timeout = 0

@@ -6,7 +6,8 @@ CACHE_DIR="$HOME/.cache/wallust"
 THEME_CACHE="$HOME/.cache/hypr-theme"
 THEMES_DIR="$HOME/.config/hypr/themes"
 SWITCH_SCRIPT="$HOME/.config/hypr/scripts/switch_theme.sh"
-mkdir -p "$CACHE_DIR"
+GEN_HACKER_SCRIPT="$HOME/.config/hypr/scripts/gen_hacker_wallpaper.py"
+mkdir -p "$CACHE_DIR" "$THEME_CACHE"
 
 # Inicializar caché del tema activo si falta
 if [[ ! -f "$THEME_CACHE/waybar.css" && -x "$SWITCH_SCRIPT" ]]; then
@@ -49,7 +50,26 @@ if [[ -d "$DIR" ]]; then
     if [[ -n "$WALLPAPER_SUBDIR" && -d "$DIR/$WALLPAPER_SUBDIR" ]]; then
         find_pics "$DIR/$WALLPAPER_SUBDIR"
     fi
-    if [[ ${#PICS[@]} -eq 0 && -z "$WALLPAPER_SUBDIR" ]]; then
+fi
+
+# Si el tema hacker no tiene wallpapers propios, generar/usar el táctico oscuro/rojo
+if [[ ${#PICS[@]} -eq 0 && "$WALLPAPER_SUBDIR" == "hacker" ]]; then
+    HACKER_WALL="$THEME_CACHE/hacker_wallpaper.png"
+    if [[ ! -f "$HACKER_WALL" && -x "$GEN_HACKER_SCRIPT" ]]; then
+        python3 "$GEN_HACKER_SCRIPT" "$HACKER_WALL" || true
+    elif [[ ! -f "$HACKER_WALL" && -f "$GEN_HACKER_SCRIPT" ]]; then
+        python3 "$GEN_HACKER_SCRIPT" "$HACKER_WALL" || true
+    fi
+    if [[ -f "$HACKER_WALL" ]]; then
+        awww img "$HACKER_WALL" --transition-type wipe --transition-angle 30 --transition-step 90 --transition-fps 60 || true
+        mkdir -p "$HOME/.cache"
+        cp -f "$HACKER_WALL" "$HOME/.cache/current_wallpaper.jpg"
+        exit 0
+    fi
+fi
+
+if [[ ${#PICS[@]} -eq 0 && -d "$DIR" ]]; then
+    if [[ -z "$WALLPAPER_SUBDIR" ]]; then
         # Tema sin subcarpeta: priorizar raíz (no mezclar con wallpapers/<otro-tema>/)
         find_pics "$DIR" -maxdepth 1
     fi

@@ -1,0 +1,10 @@
+{
+    "custom/target": {
+        "exec": "~/.config/hypr/scripts/waybar_target.sh --waybar",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 9,
+        "on-click": "~/.config/hypr/scripts/waybar_target.sh --copy",
+        "on-click-right": "~/.config/hypr/scripts/waybar_target.sh --prompt"
+    }
+}

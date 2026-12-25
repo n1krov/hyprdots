@@ -1,15 +1,16 @@
-/* Tema: hacker (RedTeam // Hacker) — paleta bloqueada, no usa Wallust */
+/* Tema: hacker (RedTeam // Hacker) — HUD táctico limpio, rojo sangre real */
 
-@define-color bg_void rgba(9, 9, 11, 0.94);
-@define-color bg_panel #121216;
-@define-color bg_elevated #1f060c;
-@define-color red_neon #ff003c;
-@define-color red_crimson #cc0030;
-@define-color red_border rgba(255, 0, 60, 0.45);
-@define-color red_dim rgba(255, 0, 60, 0.16);
-@define-color amber_warn #ff5500;
-@define-color fg_bright #f4f4f5;
-@define-color fg_muted #8b7a80;
+@define-color bg_bar rgba(7, 7, 9, 0.96);
+@define-color bg_chip #120b0d;
+@define-color bg_hover #1f0d10;
+@define-color red_primary #dc2626;
+@define-color red_bright #ef4444;
+@define-color red_dark #7f1d1d;
+@define-color divider #241316;
+@define-color vpn_up #22c55e;
+@define-color warn_amber #f59e0b;
+@define-color fg_main #e4e4e7;
+@define-color fg_muted #71717a;
 
 * {
     font-family: "Hack Nerd Font", monospace;
@@ -19,107 +20,170 @@
 }
 
 window#waybar {
-    background: @bg_void;
-    color: @fg_bright;
-    border-bottom: 2px solid @red_neon;
+    background: @bg_bar;
+    color: @fg_main;
+    border-bottom: 1px solid @red_dark;
     border-radius: 0px;
 }
 
-/* Módulos: bloques planos tipo HUD */
+/* Base limpia: sin cajas rojas repetidas */
 .modules-left > widget > *,
 .modules-center > widget > *,
 .modules-right > widget > * {
-    background: @bg_panel;
-    color: @fg_bright;
+    background: transparent;
+    color: @fg_main;
+    border: none;
     border-radius: 0px;
-    padding: 0 12px;
-    margin: 3px 3px;
-    border: 1px solid @red_border;
-    border-left: 2px solid @red_neon;
-    transition: all 0.12s ease;
+    padding: 0 10px;
+    margin: 0;
+    transition: all 0.15s ease;
 }
 
-.modules-left > widget > *:hover,
-.modules-center > widget > *:hover,
-.modules-right > widget > *:hover {
-    background: @red_neon;
-    color: #09090b;
-    border-color: @red_neon;
-}
-
-/* Selector de tema (badge) */
+/* Único acento sólido rojo en la izquierda */
 #custom-theme {
-    background: @bg_elevated;
-    color: @red_neon;
-    border: 1px solid @red_neon;
-    border-left: 3px solid @red_neon;
-    text-shadow: 0 0 6px rgba(255, 0, 60, 0.65);
+    background: @red_primary;
+    color: #070709;
+    padding: 0 12px;
+    font-weight: bold;
 }
 
 #custom-theme:hover {
-    background: @red_neon;
-    color: #09090b;
-    text-shadow: none;
+    background: @red_bright;
+    color: #070709;
 }
 
-/* Workspaces */
+/* Workspaces numéricos 01..05 con indicador inferior */
 #workspaces {
     padding: 0 4px;
+    border-right: 1px solid @divider;
 }
 
 #workspaces button {
-    border-radius: 0px;
     color: @fg_muted;
-    padding: 0 7px;
-    margin: 2px 1px;
-    border: 1px solid transparent;
-    transition: all 0.12s ease;
+    padding: 0 8px;
+    margin: 0;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0px;
+    background: transparent;
+    transition: all 0.15s ease;
 }
 
 #workspaces button:hover {
-    background: @red_dim;
-    color: @fg_bright;
-    border: 1px solid @red_border;
+    color: @fg_main;
+    background: @bg_hover;
 }
 
 #workspaces button.active {
-    background: @red_neon;
-    color: #09090b;
-    box-shadow: 0 0 8px rgba(255, 0, 60, 0.55);
+    color: @fg_main;
+    background: @bg_chip;
+    border-bottom: 2px solid @red_primary;
 }
 
 #workspaces button.urgent {
-    background: @amber_warn;
-    color: #09090b;
+    color: #070709;
+    background: @red_bright;
 }
 
-/* Reloj */
+/* Módulo VPN (tun0 / wg0 / tap0) */
+#custom-vpn {
+    padding: 0 10px;
+    border-right: 1px solid @divider;
+}
+
+#custom-vpn.connected {
+    color: @vpn_up;
+}
+
+#custom-vpn.disconnected {
+    color: @fg_muted;
+}
+
+#custom-vpn:hover {
+    background: @bg_hover;
+}
+
+/* Módulo Target (objetivo HTB/OSCP/lab) */
+#custom-target {
+    padding: 0 10px;
+}
+
+#custom-target.active {
+    color: @red_bright;
+    background: @bg_chip;
+    border-bottom: 2px solid @red_primary;
+}
+
+#custom-target.empty {
+    color: @fg_muted;
+}
+
+#custom-target:hover {
+    background: @bg_hover;
+    color: @fg_main;
+}
+
+/* Reloj centrado */
 #clock {
-    color: @red_neon;
-    background: @bg_elevated;
-    border: 1px solid @red_neon;
-    border-left: 3px solid @red_neon;
-    border-right: 3px solid @red_neon;
+    color: @fg_main;
+    padding: 0 16px;
+    border-bottom: 2px solid @red_dark;
 }
 
-/* Estado del sistema */
-#network { color: @fg_bright; }
-#network.disconnected { color: @red_neon; }
-#pulseaudio { color: @fg_bright; }
-#pulseaudio.muted { color: @red_neon; }
-#backlight { color: @fg_bright; }
-#cpu { color: @red_neon; }
-#memory { color: @red_neon; }
-#power-profiles-daemon { color: @amber_warn; }
-#battery { color: @fg_bright; }
-#battery.warning { color: @amber_warn; }
+#clock:hover {
+    background: @bg_hover;
+    border-bottom: 2px solid @red_primary;
+}
+
+/* Lado derecho: separadores verticales finos */
+#custom-localip,
+#cpu,
+#memory,
+#pulseaudio,
+#backlight,
+#battery,
+#tray {
+    border-left: 1px solid @divider;
+    padding: 0 10px;
+}
+
+#custom-localip:hover,
+#cpu:hover,
+#memory:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#battery:hover {
+    background: @bg_hover;
+}
+
+#custom-localip { color: @fg_main; }
+#custom-localip.disconnected { color: @red_bright; }
+#cpu { color: @fg_main; }
+#memory { color: @fg_main; }
+#pulseaudio { color: @fg_main; }
+#pulseaudio.muted { color: @red_bright; }
+#backlight { color: @fg_main; }
+#battery { color: @fg_main; }
+#battery.warning { color: @warn_amber; }
 
 #battery.critical:not(.charging) {
-    background: @red_neon;
-    color: #09090b;
+    background: @red_primary;
+    color: #070709;
 }
 
-/* Tray */
 #tray {
-    padding: 0 10px;
+    padding: 0 8px;
+}
+
+/* Tooltips */
+tooltip {
+    background: #09090c;
+    border: 1px solid @red_dark;
+    border-radius: 0px;
+    color: @fg_main;
+}
+
+tooltip label {
+    color: @fg_main;
+    padding: 4px;
 }

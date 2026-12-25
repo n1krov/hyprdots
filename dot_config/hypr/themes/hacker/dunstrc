@@ -1,0 +1,30 @@
+# Dunst — tema hacker (RedTeam // HUD filoso rojo sangre)
+[global]
+    font = Hack Nerd Font 10
+    corner_radius = 0
+    frame_width = 2
+    frame_color = "#dc2626"
+    separator_color = frame
+    padding = 10
+    horizontal_padding = 14
+    offset = 10x10
+    origin = top-right
+    timeout = 5
+
+[urgency_low]
+    background = "#08080a"
+    foreground = "#a1a1aa"
+    frame_color = "#7f1d1d"
+    timeout = 3
+
+[urgency_normal]
+    background = "#08080a"
+    foreground = "#e4e4e7"
+    frame_color = "#dc2626"
+    timeout = 5
+
+[urgency_critical]
+    background = "#180507"
+    foreground = "#ef4444"
+    frame_color = "#ef4444"
+    timeout = 0

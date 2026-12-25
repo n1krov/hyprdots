@@ -1,0 +1,8 @@
+{
+    "custom/vpn": {
+        "exec": "~/.config/hypr/scripts/waybar_vpn.sh --waybar",
+        "return-type": "json",
+        "interval": 3,
+        "on-click": "~/.config/hypr/scripts/waybar_vpn.sh --copy"
+    }
+}

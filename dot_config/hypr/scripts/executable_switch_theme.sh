@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# switch_theme.sh — motor de temas de hyprdots (Hyprland + Waybar + Wofi)
+# switch_theme.sh — motor de temas de hyprdots (Hyprland + Waybar + Wofi + Kitty + Dunst + Hyprlock)
 set -euo pipefail
 
 THEMES_DIR="$HOME/.config/hypr/themes"
 CACHE_DIR="$HOME/.cache/hypr-theme"
 CURRENT_FILE="$CACHE_DIR/current"
 WALLUST_CACHE="$HOME/.cache/wallust"
-WALLPAPERS_DIR="$HOME/.config/hypr/wallpapers"
 WALLPAPER_SCRIPT="$HOME/.config/hypr/scripts/change_wallpaper.sh"
+DEFAULT_WAYBAR_CFG="$HOME/.config/waybar/config.jsonc"
 
 THEMES=()
 
@@ -76,22 +76,26 @@ load_meta() {
     fi
 }
 
-has_images() {
-    local dir="$1"
-    [[ -d "$dir" ]] || return 1
-    [[ -n "$(find "$dir" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.gif' -o -iname '*.webp' \) -print -quit 2>/dev/null)" ]]
-}
-
-# Copia CSS del tema a la caché (archivos regulares, NO symlinks)
+# Copia archivos del tema a la caché (archivos regulares, NO symlinks)
 sync_cache() {
-    local id="$1"
+    local id="$1" f
     mkdir -p "$CACHE_DIR"
+
     cp -f "$THEMES_DIR/$id/waybar.css" "$CACHE_DIR/waybar.css"
-    if [[ -f "$THEMES_DIR/$id/wofi.css" ]]; then
-        cp -f "$THEMES_DIR/$id/wofi.css" "$CACHE_DIR/wofi.css"
-    else
-        rm -f "$CACHE_DIR/wofi.css"
+
+    if [[ -f "$THEMES_DIR/$id/waybar-config.jsonc" ]]; then
+        cp -f "$THEMES_DIR/$id/waybar-config.jsonc" "$CACHE_DIR/waybar-config.jsonc"
+    elif [[ -f "$DEFAULT_WAYBAR_CFG" ]]; then
+        cp -f "$DEFAULT_WAYBAR_CFG" "$CACHE_DIR/waybar-config.jsonc"
     fi
+
+    for f in wofi.css kitty.conf dunstrc hyprlock.conf; do
+        if [[ -f "$THEMES_DIR/$id/$f" ]]; then
+            cp -f "$THEMES_DIR/$id/$f" "$CACHE_DIR/$f"
+        else
+            rm -f "$CACHE_DIR/$f"
+        fi
+    done
 }
 
 ensure_wallust_fallback() {
@@ -125,19 +129,42 @@ apply_theme() {
     sync_cache "$id"
     ensure_wallust_fallback
 
+    # 1. Recargar Hyprland
     if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]] && command -v hyprctl >/dev/null 2>&1; then
         hyprctl reload >/dev/null 2>&1 || true
     fi
 
-    pkill -SIGUSR2 waybar 2>/dev/null || true
-    pkill -RTMIN+8 waybar 2>/dev/null || true
+    # 2. Recargar Kitty en vivo
+    pkill -SIGUSR1 -x kitty 2>/dev/null || true
 
-    if [[ "$no_wall" != "1" && -n "$WALLPAPER_SUBDIR" ]] \
-        && has_images "$WALLPAPERS_DIR/$WALLPAPER_SUBDIR" \
-        && [[ -x "$WALLPAPER_SCRIPT" ]]; then
+    # 3. Reiniciar Waybar con el config + css del tema activo
+    if [[ -n "${WAYLAND_DISPLAY:-}" ]]; then
+        pkill -x waybar 2>/dev/null || true
+        sleep 0.15
+        if [[ -f "$CACHE_DIR/waybar-config.jsonc" && -f "$CACHE_DIR/waybar.css" ]]; then
+            nohup waybar -c "$CACHE_DIR/waybar-config.jsonc" -s "$CACHE_DIR/waybar.css" >/dev/null 2>&1 &
+            disown || true
+        else
+            nohup waybar >/dev/null 2>&1 &
+            disown || true
+        fi
+    fi
+
+    # 4. Reiniciar Dunst con la config del tema
+    if [[ -n "${WAYLAND_DISPLAY:-}" && -f "$CACHE_DIR/dunstrc" ]] && command -v dunst >/dev/null 2>&1; then
+        pkill -x dunst 2>/dev/null || true
+        sleep 0.1
+        nohup dunst -conf "$CACHE_DIR/dunstrc" >/dev/null 2>&1 &
+        disown || true
+        sleep 0.15
+    fi
+
+    # 5. Actualizar wallpaper según el tema
+    if [[ "$no_wall" != "1" && -n "${WAYLAND_DISPLAY:-}" && -x "$WALLPAPER_SCRIPT" ]]; then
         "$WALLPAPER_SCRIPT" >/dev/null 2>&1 || true
     fi
 
+    # 6. Notificación con el nuevo estilo Dunst
     if command -v notify-send >/dev/null 2>&1 && [[ -n "${WAYLAND_DISPLAY:-}" ]]; then
         notify-send "Tema: $THEME_NAME" "$THEME_ICON  $THEME_DESC" >/dev/null 2>&1 || true
     fi
@@ -185,7 +212,7 @@ cmd_waybar() {
         jq -nc --arg text "$THEME_BADGE" --arg tooltip "$tooltip" --arg class "$id" \
             '{text: $text, tooltip: $tooltip, class: $class}'
     else
-        printf '{"text":"%s","tooltip":"%s","class":"%s"}\n' "$THEME_BADGE" "${THEME_NAME}" "$id"
+        printf '{"text":"%s","tooltip":"%s","class":"%s"}\n' "$THEME_BADGE" "$THEME_NAME" "$id"
     fi
 }
 
@@ -212,7 +239,7 @@ cmd_menu() {
         entries+="$line"$'\n'
     done
 
-    local wofi_args=(--dmenu --insensitive --prompt "Tema Hyprland" --width 640 --height 260 --cache-file /dev/null)
+    local wofi_args=(--dmenu --insensitive --prompt "Tema Hyprland" --width 680 --height 260 --cache-file /dev/null)
     if [[ -f "$CACHE_DIR/wofi.css" ]]; then
         wofi_args+=(--style "$CACHE_DIR/wofi.css")
     fi
