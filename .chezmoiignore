@@ -1,0 +1,6 @@
+README.md
+GEMINI.md
+docs
+docs/**
+.githooks
+.githooks/**

@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Evitar recursión cuando este mismo hook enmienda el commit
+if [[ "${BITACORA_AMENDING:-0}" == "1" ]]; then
+    exit 0
+fi
+
+GIT_DIR="$(git rev-parse --git-dir)"
+
+# Omitir durante rebase, merge o cherry-pick
+if [[ -d "$GIT_DIR/rebase-merge" ]] \
+    || [[ -d "$GIT_DIR/rebase-apply" ]] \
+    || [[ -f "$GIT_DIR/MERGE_HEAD" ]] \
+    || [[ -f "$GIT_DIR/CHERRY_PICK_HEAD" ]]; then
+    exit 0
+fi
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+"$REPO_ROOT/.githooks/update-bitacora.sh"
+
+# Si la bitácora cambió o todavía no está trackeada, incorporarla al commit actual
+if ! git diff --quiet -- docs/BITACORA.md \
+    || ! git ls-files --error-unmatch docs/BITACORA.md >/dev/null 2>&1; then
+    git add docs/BITACORA.md
+    BITACORA_AMENDING=1 git commit --amend --no-edit --no-verify --only -- docs/BITACORA.md >/dev/null
+fi
