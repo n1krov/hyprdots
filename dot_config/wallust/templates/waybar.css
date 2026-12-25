@@ -17,9 +17,23 @@
 @define-color color13 #{{color13 | strip}};
 @define-color color14 #{{color14 | strip}};
 @define-color color15 #{{color15 | strip}};
-@define-color subtext0 #{{color7 | strip}};
+@define-color subtext0 #{{color7 | lighten(0.25) | strip}};
 
-/* Transparencias pre-calculadas para evitar errores en Waybar */
-@define-color bg_rgba      rgba({{background | rgb}}, 0.85);
-@define-color accent_rgba  rgba({{color4 | rgb}}, 0.3);
-@define-color accent_hover rgba({{color4 | rgb}}, 0.2);
+/* Defaults seguros (refinados por fix_wallust_contrast.py para contraste WCAG) */
+@define-color bg_solid     #{{background | lighten(0.08) | strip}};
+@define-color bg_rgba      rgba({{background | lighten(0.08) | rgb}}, 0.90);
+@define-color text_main    #{{foreground | lighten(0.35) | strip}};
+@define-color text_muted   #{{color7 | lighten(0.20) | strip}};
+@define-color ui_accent    #{{color4 | lighten(0.30) | strip}};
+@define-color accent_on    #0b0b0e;
+@define-color accent_rgba  rgba({{color4 | lighten(0.30) | rgb}}, 0.52);
+@define-color accent_hover rgba({{color4 | lighten(0.30) | rgb}}, 0.22);
+@define-color ui_c1 #{{color1 | lighten(0.30) | strip}};
+@define-color ui_c2 #{{color2 | lighten(0.30) | strip}};
+@define-color ui_c3 #{{color3 | lighten(0.30) | strip}};
+@define-color ui_c4 #{{color4 | lighten(0.30) | strip}};
+@define-color ui_c5 #{{color5 | lighten(0.30) | strip}};
+@define-color ui_c6 #{{color6 | lighten(0.30) | strip}};
+@define-color ui_urgent #f87171;
+@define-color ui_warn   #fbbf24;
+@define-color ui_ok     #4ade80;

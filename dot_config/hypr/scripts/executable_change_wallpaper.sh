@@ -84,6 +84,9 @@ if [[ ${#PICS[@]} -eq 0 ]]; then
     if [[ "$WALLUST_MODE" == "dynamic" && ! -f "$CACHE_DIR/waybar.css" ]]; then
         wallust -s theme Catppuccin-Macchiato >/dev/null 2>&1 || true
     fi
+    if [[ -f "$HOME/.config/hypr/scripts/fix_wallust_contrast.py" && -f "$CACHE_DIR/waybar.css" ]]; then
+        python3 "$HOME/.config/hypr/scripts/fix_wallust_contrast.py" "$CACHE_DIR/waybar.css" || true
+    fi
     pkill -SIGUSR2 waybar 2>/dev/null || true
     exit 0
 fi
@@ -93,6 +96,9 @@ RANDOM_PIC="${PICS[RANDOM % ${#PICS[@]}]}"
 # 1. Generar paleta dinámica con wallust (solo en temas dinámicos)
 if [[ "$WALLUST_MODE" == "dynamic" ]]; then
     wallust run "$RANDOM_PIC" || true
+    if [[ -f "$HOME/.config/hypr/scripts/fix_wallust_contrast.py" && -f "$CACHE_DIR/waybar.css" ]]; then
+        python3 "$HOME/.config/hypr/scripts/fix_wallust_contrast.py" "$CACHE_DIR/waybar.css" || true
+    fi
 fi
 
 # 2. Cambiar fondo con awww

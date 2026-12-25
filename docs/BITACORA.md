@@ -5,22 +5,29 @@
 
 ## Estado actual
 
-- **Última actualización:** 2026-12-25 17:09:46 -03
+- **Última actualización:** 2026-12-25 17:18:51 -03
 - **Rama:** `master`
-- **Sincronización:** `origin/master` (adelante: 3, atrás: 0)
+- **Sincronización:** `origin/master` (adelante: 4, atrás: 0)
 
 ## Último commit (`HEAD`)
 
-- **Fecha:** 2026-12-25 17:09:46 -0300
+- **Fecha:** 2026-12-25 17:18:51 -0300
 - **Autor:** n1krov <lautarorobales31@gmail.com>
-- **Asunto:** fix(hacker): afinar bordes de ventanas estilo hyprland con micro-redondeo
+- **Asunto:** fix(waybar): garantizar contraste WCAG en colores dinámicos de Wallust
 
 **Archivos tocados:**
 
-- `M` `dot_config/hypr/themes/hacker/hypr.lua`
+- `M` `dot_config/hypr/scripts/executable_change_wallpaper.sh`
+- `A` `dot_config/hypr/scripts/executable_fix_wallust_contrast.py`
+- `M` `dot_config/hypr/scripts/executable_switch_theme.sh`
+- `M` `dot_config/hypr/themes/default/waybar.css`
+- `M` `dot_config/hypr/themes/hacker/waybar.css`
+- `M` `dot_config/wallust/templates/waybar.css`
+- `M` `dot_config/wallust/wallust.toml`
 
 ## Historial reciente (anteriores a `HEAD`)
 
+- `10d9cb3` (2026-12-25) — fix(hacker): afinar bordes de ventanas estilo hyprland con micro-redondeo
 - `c4f12bf` (2026-12-25) — feat: rediseñar tema hacker con HUD pentest, Kitty/Dunst/Hyprlock y wallpaper táctico
 - `8d716b4` (2026-12-25) — feat: agregar sistema modular de temas (default y hacker) con selector wofi, CLI hypr-theme y Waybar
 - `21ce9cd` (2026-12-25) — feat: migrar Hyprland a Lua (0.57+), corregir wallust v4, waybar, hyprlock y limpiar obsoletos
@@ -35,7 +42,6 @@
 - `49dc48b` (2026-05-06) — mejora: hyprlock en vez de swaylock por bugs
 - `a170e9f` (2026-05-05) — mejora waybar
 - `aca090a` (2026-05-05) — modif readme
-- `688f592` (2026-05-05) — fc:3
 
 ## Documentos en `docs/`
 
@@ -56,6 +62,7 @@
 - `dot_config/hypr/hyprland.lua`
 - `dot_config/hypr/hyprlock.conf`
 - `dot_config/hypr/scripts/executable_change_wallpaper.sh`
+- `dot_config/hypr/scripts/executable_fix_wallust_contrast.py`
 - `dot_config/hypr/scripts/executable_gen_hacker_wallpaper.py`
 - `dot_config/hypr/scripts/executable_switch_theme.sh`
 - `dot_config/hypr/scripts/executable_waybar_localip.sh`

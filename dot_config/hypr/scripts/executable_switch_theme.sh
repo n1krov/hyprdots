@@ -99,9 +99,16 @@ sync_cache() {
 }
 
 ensure_wallust_fallback() {
-    if [[ "${WALLUST_MODE:-dynamic}" == "dynamic" && ! -f "$WALLUST_CACHE/waybar.css" ]]; then
-        mkdir -p "$WALLUST_CACHE"
-        wallust -s theme Catppuccin-Macchiato >/dev/null 2>&1 || true
+    if [[ "${WALLUST_MODE:-dynamic}" == "dynamic" ]]; then
+        if [[ ! -f "$WALLUST_CACHE/waybar.css" ]]; then
+            mkdir -p "$WALLUST_CACHE"
+            wallust -s theme Catppuccin-Macchiato >/dev/null 2>&1 || true
+        fi
+        if [[ -f "$WALLUST_CACHE/waybar.css" && -f "$HOME/.config/hypr/scripts/fix_wallust_contrast.py" ]]; then
+            if ! grep -q "BEGIN WCAG_CONTRAST" "$WALLUST_CACHE/waybar.css" 2>/dev/null; then
+                python3 "$HOME/.config/hypr/scripts/fix_wallust_contrast.py" "$WALLUST_CACHE/waybar.css" || true
+            fi
+        fi
     fi
 }
 

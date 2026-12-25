@@ -10,7 +10,7 @@
 @define-color vpn_up #22c55e;
 @define-color warn_amber #f59e0b;
 @define-color fg_main #e4e4e7;
-@define-color fg_muted #71717a;
+@define-color fg_muted #94949e;
 
 * {
     font-family: "Hack Nerd Font", monospace;
@@ -41,15 +41,15 @@ window#waybar {
 
 /* Único acento sólido rojo en la izquierda */
 #custom-theme {
-    background: @red_primary;
-    color: #070709;
+    background: #c81e1e;
+    color: #ffffff;
     padding: 0 12px;
     font-weight: bold;
 }
 
 #custom-theme:hover {
-    background: @red_bright;
-    color: #070709;
+    background: #dc2626;
+    color: #ffffff;
 }
 
 /* Workspaces numéricos 01..05 con indicador inferior */

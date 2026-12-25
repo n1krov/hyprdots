@@ -1,6 +1,6 @@
 @import "../wallust/waybar.css";
 
-/* Tema: default (Dynamic Glass) — colores dinámicos de Wallust */
+/* Tema: default (Dynamic Glass) — colores dinámicos con contraste WCAG */
 
 * {
     font-family: "Hack Nerd Font", "Inter", sans-serif;
@@ -11,31 +11,33 @@
 
 window#waybar {
     background: transparent;
-    color: @foreground;
+    color: @text_main;
 }
 
-/* Estilo Elegante Grisáceo Adaptable */
+/* Píldoras legibles sobre cualquier fondo (oscuro o claro) */
 .modules-left > widget > *,
 .modules-center > widget > *,
 .modules-right > widget > * {
     background: @bg_rgba;
+    color: @text_main;
     border-radius: 12px;
-    padding: 0 16px;
+    padding: 0 14px;
     margin: 4px 4px;
     border: 1px solid @accent_rgba;
-    transition: all 0.3s ease;
+    transition: all 0.25s ease;
 }
 
 .modules-left > widget > *:hover,
 .modules-center > widget > *:hover,
 .modules-right > widget > *:hover {
-    background: @color4;
-    color: @background;
+    background: @ui_accent;
+    color: @accent_on;
+    border-color: @ui_accent;
 }
 
 /* Workspaces */
 #workspaces button {
-    color: @color7;
+    color: @text_muted;
     padding: 0 6px;
     margin: 4px 2px;
     border-radius: 8px;
@@ -44,41 +46,57 @@ window#waybar {
 
 #workspaces button:hover {
     background: @accent_hover;
-    color: @foreground;
+    color: @text_main;
 }
 
 #workspaces button.active {
-    background: @color4;
-    color: @background;
+    background: @ui_accent;
+    color: @accent_on;
 }
 
 #workspaces button.urgent {
-    background: @color1;
-    color: @foreground;
+    background: @ui_urgent;
+    color: #0b0b0e;
 }
 
 /* Selector de tema */
 #custom-theme {
-    color: @color4;
+    color: @ui_accent;
     padding: 0 12px;
 }
 
-/* Módulos con colores dinámicos */
-#clock { color: @color4; }
-#pulseaudio { color: @color3; }
-#pulseaudio.muted { color: @color1; }
-#network { color: @color6; }
-#network.disconnected { color: @color1; }
-#backlight { color: @color5; }
-#battery { color: @color2; }
-#battery.warning { color: @color3; }
-#battery.critical:not(.charging) { color: @color1; }
+/* Módulos con colores dinámicos de alto contraste */
+#clock { color: @ui_accent; }
+#pulseaudio { color: @ui_c3; }
+#pulseaudio.muted { color: @ui_urgent; }
+#network { color: @ui_c6; }
+#network.disconnected { color: @ui_urgent; }
+#backlight { color: @ui_c5; }
+#battery { color: @ui_c2; }
+#battery.warning { color: @ui_warn; }
+#battery.critical:not(.charging) {
+    background: @ui_urgent;
+    color: #0b0b0e;
+}
 
-#cpu { color: @color4; }
-#memory { color: @color5; }
-#power-profiles-daemon { color: @color3; }
+#cpu { color: @text_main; }
+#memory { color: @ui_c4; }
+#power-profiles-daemon { color: @ui_c3; }
 
 /* Tray */
 #tray {
     padding: 0 10px;
+}
+
+/* Tooltips */
+tooltip {
+    background: @bg_solid;
+    border: 1px solid @accent_rgba;
+    border-radius: 10px;
+    color: @text_main;
+}
+
+tooltip label {
+    color: @text_main;
+    padding: 4px;
 }

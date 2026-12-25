@@ -1,6 +1,10 @@
 # wallust 4.0+ configuration
 backend = "full"
-palette = "salience"
+palette = "kmeans"
+style = "dark"
+check_contrast = true
+dynamic_threshold = true
+saturation = 25
 threshold = 20
 
 [templates]
