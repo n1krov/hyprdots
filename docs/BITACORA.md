@@ -5,23 +5,33 @@
 
 ## Estado actual
 
-- **Última actualización:** 2026-12-25 17:37:35 -03
+- **Última actualización:** 2026-12-25 21:07:02 -03
 - **Rama:** `master`
-- **Sincronización:** `origin/master` (adelante: 2, atrás: 0)
+- **Sincronización:** `origin/master` (adelante: 1, atrás: 0)
 
 ## Último commit (`HEAD`)
 
-- **Fecha:** 2026-12-25 17:37:35 -0300
+- **Fecha:** 2026-12-25 21:07:02 -0300
 - **Autor:** n1krov <lautarorobales31@gmail.com>
-- **Asunto:** feat(waybar): mostrar segundos y actualizar reloj cada 1s en ambos temas
+- **Asunto:** fix(waybar): corregir iconos faltantes, unificar estilo Nerd Font y usar Hack Nerd Font Propo
 
 **Archivos tocados:**
 
-- `M` `dot_config/hypr/themes/hacker/waybar-config.jsonc`
+- `M` `dot_config/hypr/themes/default/waybar.css`
+- `M` `dot_config/hypr/themes/hacker/waybar.css`
+- `M` `dot_config/waybar/modules/backlight.jsonc`
+- `M` `dot_config/waybar/modules/battery.jsonc`
 - `M` `dot_config/waybar/modules/clock.jsonc`
+- `M` `dot_config/waybar/modules/cpu.jsonc`
+- `M` `dot_config/waybar/modules/memory.jsonc`
+- `M` `dot_config/waybar/modules/network.jsonc`
+- `M` `dot_config/waybar/modules/power.jsonc`
+- `M` `dot_config/waybar/modules/pulseaudio.jsonc`
+- `M` `dot_config/waybar/modules/workspaces.jsonc`
 
 ## Historial reciente (anteriores a `HEAD`)
 
+- `19224e2` (2026-12-25) — feat(waybar): mostrar segundos y actualizar reloj cada 1s en ambos temas
 - `2077bdf` (2026-12-25) — fix(waybar): quitar max-length en cpu/memory y ajustar espacio para evitar puntos suspensivos
 - `8770fad` (2026-12-25) — fix(waybar): garantizar contraste WCAG en colores dinámicos de Wallust
 - `10d9cb3` (2026-12-25) — fix(hacker): afinar bordes de ventanas estilo hyprland con micro-redondeo
@@ -36,7 +46,6 @@
 - `4149a34` (2026-05-13) — mejora waybar ++ | keybinds para switch de ventanas
 - `c71deba` (2026-05-07) — agregado hyprlock en readme
 - `c2d4503` (2026-05-07) — hyprlock> keybind
-- `49dc48b` (2026-05-06) — mejora: hyprlock en vez de swaylock por bugs
 
 ## Documentos en `docs/`
 

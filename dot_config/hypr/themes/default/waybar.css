@@ -3,7 +3,7 @@
 /* Tema: default (Dynamic Glass) — colores dinámicos con contraste WCAG */
 
 * {
-    font-family: "Hack Nerd Font", "Inter", sans-serif;
+    font-family: "Hack Nerd Font Propo", "Inter", sans-serif;
     font-size: 12px;
     font-weight: bold;
     min-height: 0;
@@ -38,7 +38,7 @@ window#waybar {
 /* Workspaces */
 #workspaces button {
     color: @text_muted;
-    padding: 0 6px;
+    padding: 0 8px;
     margin: 4px 2px;
     border-radius: 8px;
     transition: all 0.2s ease;
