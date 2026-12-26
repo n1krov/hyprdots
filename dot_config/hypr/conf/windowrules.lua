@@ -12,3 +12,11 @@ hl.window_rule({
     match = { class = "^(polkit-kde-authentication-agent-1)$" },
     float = true,
 })
+
+hl.window_rule({
+    name   = "float-hypr-keys",
+    match  = { class = "^(dev\\.hyprdots\\.hyprkeys)$" },
+    float  = true,
+    center = true,
+    size   = "980 680",
+})

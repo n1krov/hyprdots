@@ -5,32 +5,27 @@
 
 ## Estado actual
 
-- **Última actualización:** 2026-12-25 21:07:02 -03
+- **Última actualización:** 2026-12-25 21:17:23 -03
 - **Rama:** `master`
-- **Sincronización:** `origin/master` (adelante: 1, atrás: 0)
+- **Sincronización:** `origin/master` (adelante: 2, atrás: 0)
 
 ## Último commit (`HEAD`)
 
-- **Fecha:** 2026-12-25 21:07:02 -0300
+- **Fecha:** 2026-12-25 21:17:23 -0300
 - **Autor:** n1krov <lautarorobales31@gmail.com>
-- **Asunto:** fix(waybar): corregir iconos faltantes, unificar estilo Nerd Font y usar Hack Nerd Font Propo
+- **Asunto:** feat(hypr): agregar visor de atajos GTK4/CLI (hypr-keys) con atajo ALT + K
 
 **Archivos tocados:**
 
-- `M` `dot_config/hypr/themes/default/waybar.css`
-- `M` `dot_config/hypr/themes/hacker/waybar.css`
-- `M` `dot_config/waybar/modules/backlight.jsonc`
-- `M` `dot_config/waybar/modules/battery.jsonc`
-- `M` `dot_config/waybar/modules/clock.jsonc`
-- `M` `dot_config/waybar/modules/cpu.jsonc`
-- `M` `dot_config/waybar/modules/memory.jsonc`
-- `M` `dot_config/waybar/modules/network.jsonc`
-- `M` `dot_config/waybar/modules/power.jsonc`
-- `M` `dot_config/waybar/modules/pulseaudio.jsonc`
-- `M` `dot_config/waybar/modules/workspaces.jsonc`
+- `M` `README.md`
+- `M` `dot_config/hypr/conf/keybinds.lua`
+- `M` `dot_config/hypr/conf/windowrules.lua`
+- `A` `dot_config/hypr/scripts/executable_keybinds_help.py`
+- `A` `dot_local/bin/executable_hypr-keys`
 
 ## Historial reciente (anteriores a `HEAD`)
 
+- `1b70b69` (2026-12-25) — fix(waybar): corregir iconos faltantes, unificar estilo Nerd Font y usar Hack Nerd Font Propo
 - `19224e2` (2026-12-25) — feat(waybar): mostrar segundos y actualizar reloj cada 1s en ambos temas
 - `2077bdf` (2026-12-25) — fix(waybar): quitar max-length en cpu/memory y ajustar espacio para evitar puntos suspensivos
 - `8770fad` (2026-12-25) — fix(waybar): garantizar contraste WCAG en colores dinámicos de Wallust
@@ -45,7 +40,6 @@
 - `6c80441` (2026-05-13) — mg
 - `4149a34` (2026-05-13) — mejora waybar ++ | keybinds para switch de ventanas
 - `c71deba` (2026-05-07) — agregado hyprlock en readme
-- `c2d4503` (2026-05-07) — hyprlock> keybind
 
 ## Documentos en `docs/`
 
@@ -68,6 +62,7 @@
 - `dot_config/hypr/scripts/executable_change_wallpaper.sh`
 - `dot_config/hypr/scripts/executable_fix_wallust_contrast.py`
 - `dot_config/hypr/scripts/executable_gen_hacker_wallpaper.py`
+- `dot_config/hypr/scripts/executable_keybinds_help.py`
 - `dot_config/hypr/scripts/executable_switch_theme.sh`
 - `dot_config/hypr/scripts/executable_waybar_localip.sh`
 - `dot_config/hypr/scripts/executable_waybar_target.sh`

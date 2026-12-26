@@ -62,6 +62,7 @@ Esquema general: `SUPER` para gestión de ventanas, layouts, workspaces y shell;
 - `SUPER + SHIFT + R`: Recargar Waybar (aplica cambios de CSS)
 - `ALT + E`: Explorador de archivos (Dolphin)
 - `ALT + F`: Navegador (Firefox)
+- `ALT + K`: Visor de atajos de teclado (`hypr-keys`)
 - `ALT + L`: Bloquear pantalla (Hyprlock)
 - `ALT + B`: Cambiar wallpaper (dinámico con Wallust + `awww`)
 - `ALT + T`: Selector de temas (Wofi)
@@ -112,6 +113,9 @@ hypr-theme --list        # lista los temas (* = activo)
 
 hypr-target 10.10.11.42 box   # fija la IP/nombre del objetivo en Waybar
 hypr-target clear             # limpia el objetivo
+
+hypr-keys                     # abre el visor visual de atajos (GTK4, o ALT + K)
+hypr-keys --cli [filtro]      # muestra los atajos con colores en la terminal
 ```
 
 También se puede cambiar con `ALT + T` / `ALT + SHIFT + T` o desde el botón de tema a la izquierda de la Waybar (click = selector, click derecho = siguiente). En el modo `hacker`, click en **VPN** o **IP local** copia la IP al portapapeles; click izq en **Target** copia la IP y click der abre el input rápido.
