@@ -5,25 +5,25 @@
 
 ## Estado actual
 
-- **Última actualización:** 2026-12-25 21:23:45 -03
+- **Última actualización:** 2026-12-25 22:55:20 -03
 - **Rama:** `master`
-- **Sincronización:** `origin/master` (adelante: 3, atrás: 0)
+- **Sincronización:** Sin upstream configurado
 
 ## Último commit (`HEAD`)
 
-- **Fecha:** 2026-12-25 21:23:45 -0300
+- **Fecha:** 2026-12-25 22:55:20 -0300
 - **Autor:** n1krov <lautarorobales31@gmail.com>
-- **Asunto:** perf(wallpaper): acelerar ALT+B (wallust thumb, awww primero, 0.8s) y agregar ALT+S para captura de región
+- **Asunto:** fix(hypr): cambiar atajo de hypr-keys de ALT+K a SUPER+A para evitar conflicto con Neovim
 
 **Archivos tocados:**
 
 - `M` `README.md`
 - `M` `dot_config/hypr/conf/keybinds.lua`
-- `M` `dot_config/hypr/scripts/executable_change_wallpaper.sh`
-- `M` `dot_config/wallust/wallust.toml`
+- `M` `dot_config/hypr/scripts/executable_keybinds_help.py`
 
 ## Historial reciente (anteriores a `HEAD`)
 
+- `adfa674` (2026-12-25) — perf(wallpaper): acelerar ALT+B (wallust thumb, awww primero, 0.8s) y agregar ALT+S para captura de región
 - `6712d09` (2026-12-25) — feat(hypr): agregar visor de atajos GTK4/CLI (hypr-keys) con atajo ALT + K
 - `1b70b69` (2026-12-25) — fix(waybar): corregir iconos faltantes, unificar estilo Nerd Font y usar Hack Nerd Font Propo
 - `19224e2` (2026-12-25) — feat(waybar): mostrar segundos y actualizar reloj cada 1s en ambos temas
@@ -38,7 +38,6 @@
 - `760943d` (2026-05-14) — add wallust para colores dinamicos en la waybar
 - `c232c76` (2026-05-13) — porqueria de actualizacion de hyprland y sus parametros cagada
 - `6c80441` (2026-05-13) — mg
-- `4149a34` (2026-05-13) — mejora waybar ++ | keybinds para switch de ventanas
 
 ## Documentos en `docs/`
 
@@ -66,6 +65,7 @@
 - `dot_config/hypr/scripts/executable_waybar_localip.sh`
 - `dot_config/hypr/scripts/executable_waybar_target.sh`
 - `dot_config/hypr/scripts/executable_waybar_vpn.sh`
+- `dot_config/hypr/scripts/__pycache__/executable_keybinds_help.cpython-314.pyc`
 - `dot_config/hypr/themes/default/dunstrc`
 - `dot_config/hypr/themes/default/hyprlock.conf`
 - `dot_config/hypr/themes/default/hypr.lua`

@@ -90,7 +90,7 @@ def detect_theme(override: str | None) -> str:
 
 def prettify_key_expr(expr: str, main_mod: str) -> str:
     expr = expr.strip()
-    # Resuelve concatenaciones Lua: mainMod .. " + Return" o "ALT + K"
+    # Resuelve concatenaciones Lua: mainMod .. " + Return" o "ALT + E"
     parts: list[str] = []
     for token in expr.split(".."):
         t = token.strip()
@@ -406,7 +406,7 @@ def render_cli(sections: list[KeySection], palette: dict[str, str], query: str) 
             print(f"  {bold}{text}{key_colored}{reset}{' ' * pad}  {text}{entry.desc}{reset}")
 
     print(f"\n{muted}{'─' * 68}{reset}")
-    print(f"{muted}󰆍  Tips: ALT + K (ventana visual) · hypr-keys --cli <filtro> · hypr-theme · hypr-target <ip>{reset}")
+    print(f"{muted}󰆍  Tips: SUPER + A (ventana visual) · hypr-keys --cli <filtro> · hypr-theme · hypr-target <ip>{reset}")
 
 
 def build_gtk_css(p: dict[str, str]) -> str:
@@ -673,7 +673,7 @@ def run_gui(sections: list[KeySection], palette: dict[str, str], initial_query: 
             self.win: Gtk.ApplicationWindow | None = None
 
         def do_activate(self) -> None:
-            # Si ya está abierta y se presiona ALT + K de nuevo, la cerramos (toggle)
+            # Si ya está abierta y se presiona SUPER + A de nuevo, la cerramos (toggle)
             if self.win is not None:
                 self.win.close()
                 return
@@ -774,7 +774,7 @@ def run_gui(sections: list[KeySection], palette: dict[str, str], initial_query: 
             footer_left.add_css_class("hk-footer-text")
             footer.append(footer_left)
 
-            footer_right = Gtk.Label(label="ALT + K para alternar")
+            footer_right = Gtk.Label(label="SUPER + A para alternar")
             footer_right.add_css_class("hk-footer-text")
             footer.append(footer_right)
             root.append(footer)

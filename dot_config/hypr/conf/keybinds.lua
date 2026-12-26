@@ -1,7 +1,7 @@
 -- ------------------------------------------------------------------------------
 -- ATAJOS DE TECLADO (Keybinds)
--- SUPER ($mainMod): ventanas, layouts, workspaces y shell
--- ALT: abrir aplicaciones, bloqueo, temas, ayuda y cambio de wallpaper
+-- SUPER ($mainMod): ventanas, layouts, workspaces, shell y ayuda
+-- ALT: abrir aplicaciones, bloqueo, temas y cambio de wallpaper
 --
 -- Los comentarios @section / @group-start / @group-end / @entry y los
 -- comentarios al final de línea son leídos por ~/.config/hypr/scripts/keybinds_help.py
@@ -14,7 +14,7 @@ return function(programs)
     hl.bind(mainMod .. " + R",         hl.dsp.exec_cmd(programs.menu)) -- Lanzador de aplicaciones (Wofi)
     hl.bind("ALT + E",                 hl.dsp.exec_cmd(programs.fileManager)) -- Explorador de archivos (Dolphin)
     hl.bind("ALT + F",                 hl.dsp.exec_cmd(programs.browser)) -- Navegador web (Firefox)
-    hl.bind("ALT + K",                 hl.dsp.exec_cmd("~/.config/hypr/scripts/keybinds_help.py")) -- Ver esta guía de atajos (hypr-keys)
+    hl.bind(mainMod .. " + A",         hl.dsp.exec_cmd("~/.config/hypr/scripts/keybinds_help.py")) -- Ver esta guía de atajos (hypr-keys)
     hl.bind("ALT + L",                 hl.dsp.exec_cmd("sh -c 'if [ -f \"$HOME/.cache/hypr-theme/hyprlock.conf\" ]; then exec hyprlock -c \"$HOME/.cache/hypr-theme/hyprlock.conf\"; else exec hyprlock; fi'")) -- Bloquear pantalla (Hyprlock)
     hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exit()) -- Salir de Hyprland
 
