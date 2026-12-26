@@ -86,7 +86,7 @@ Esquema general: `SUPER` para gestión de ventanas, layouts, workspaces y shell;
 Se guardan en `~/Pictures/Screenshots` y se copian al portapapeles.
 - `PRINT`: Captura de pantalla completa
 - `SUPER + PRINT`: Captura de ventana activa
-- `SUPER + SHIFT + PRINT`: Captura de región
+- `ALT + S` o `SUPER + SHIFT + PRINT`: Captura de región
 
 ### Hardware
 - `XF86AudioRaiseVolume` / `XF86AudioLowerVolume` / `XF86AudioMute`: Volumen (`wpctl`)

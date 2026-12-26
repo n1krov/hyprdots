@@ -5,26 +5,26 @@
 
 ## Estado actual
 
-- **Última actualización:** 2026-12-25 21:17:23 -03
+- **Última actualización:** 2026-12-25 21:23:45 -03
 - **Rama:** `master`
-- **Sincronización:** `origin/master` (adelante: 2, atrás: 0)
+- **Sincronización:** `origin/master` (adelante: 3, atrás: 0)
 
 ## Último commit (`HEAD`)
 
-- **Fecha:** 2026-12-25 21:17:23 -0300
+- **Fecha:** 2026-12-25 21:23:45 -0300
 - **Autor:** n1krov <lautarorobales31@gmail.com>
-- **Asunto:** feat(hypr): agregar visor de atajos GTK4/CLI (hypr-keys) con atajo ALT + K
+- **Asunto:** perf(wallpaper): acelerar ALT+B (wallust thumb, awww primero, 0.8s) y agregar ALT+S para captura de región
 
 **Archivos tocados:**
 
 - `M` `README.md`
 - `M` `dot_config/hypr/conf/keybinds.lua`
-- `M` `dot_config/hypr/conf/windowrules.lua`
-- `A` `dot_config/hypr/scripts/executable_keybinds_help.py`
-- `A` `dot_local/bin/executable_hypr-keys`
+- `M` `dot_config/hypr/scripts/executable_change_wallpaper.sh`
+- `M` `dot_config/wallust/wallust.toml`
 
 ## Historial reciente (anteriores a `HEAD`)
 
+- `6712d09` (2026-12-25) — feat(hypr): agregar visor de atajos GTK4/CLI (hypr-keys) con atajo ALT + K
 - `1b70b69` (2026-12-25) — fix(waybar): corregir iconos faltantes, unificar estilo Nerd Font y usar Hack Nerd Font Propo
 - `19224e2` (2026-12-25) — feat(waybar): mostrar segundos y actualizar reloj cada 1s en ambos temas
 - `2077bdf` (2026-12-25) — fix(waybar): quitar max-length en cpu/memory y ajustar espacio para evitar puntos suspensivos
@@ -39,7 +39,6 @@
 - `c232c76` (2026-05-13) — porqueria de actualizacion de hyprland y sus parametros cagada
 - `6c80441` (2026-05-13) — mg
 - `4149a34` (2026-05-13) — mejora waybar ++ | keybinds para switch de ventanas
-- `c71deba` (2026-05-07) — agregado hyprlock en readme
 
 ## Documentos en `docs/`
 

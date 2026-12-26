@@ -61,7 +61,7 @@ if [[ ${#PICS[@]} -eq 0 && "$WALLPAPER_SUBDIR" == "hacker" ]]; then
         python3 "$GEN_HACKER_SCRIPT" "$HACKER_WALL" || true
     fi
     if [[ -f "$HACKER_WALL" ]]; then
-        awww img "$HACKER_WALL" --transition-type wipe --transition-angle 30 --transition-step 90 --transition-fps 60 || true
+        awww img "$HACKER_WALL" --transition-type wipe --transition-angle 30 --transition-step 90 --transition-duration 0.6 --transition-fps 60 || true
         mkdir -p "$HOME/.cache"
         cp -f "$HACKER_WALL" "$HOME/.cache/current_wallpaper.jpg"
         exit 0
@@ -91,22 +91,37 @@ if [[ ${#PICS[@]} -eq 0 ]]; then
     exit 0
 fi
 
-RANDOM_PIC="${PICS[RANDOM % ${#PICS[@]}]}"
+LAST_WALL_FILE="$THEME_CACHE/last_wallpaper"
+LAST_WALL=""
+if [[ -f "$LAST_WALL_FILE" ]]; then
+    LAST_WALL="$(cat "$LAST_WALL_FILE" 2>/dev/null || true)"
+fi
 
-# 1. Generar paleta dinámica con wallust (solo en temas dinámicos)
+CANDIDATES=()
+if [[ ${#PICS[@]} -gt 1 && -n "$LAST_WALL" ]]; then
+    for p in "${PICS[@]}"; do
+        [[ "$p" != "$LAST_WALL" ]] && CANDIDATES+=("$p")
+    done
+fi
+if [[ ${#CANDIDATES[@]} -eq 0 ]]; then
+    CANDIDATES=("${PICS[@]}")
+fi
+
+RANDOM_PIC="${CANDIDATES[RANDOM % ${#CANDIDATES[@]}]}"
+printf '%s\n' "$RANDOM_PIC" > "$LAST_WALL_FILE"
+
+# 1. Cambiar fondo inmediatamente con awww (transición rápida de 0.8s)
+awww img "$RANDOM_PIC" --transition-type random --transition-step 90 --transition-duration 0.8 --transition-fps 60
+
+# 2. Generar paleta dinámica con wallust (solo en temas dinámicos) y recargar Waybar
 if [[ "$WALLUST_MODE" == "dynamic" ]]; then
-    wallust run "$RANDOM_PIC" || true
+    wallust run -s -q "$RANDOM_PIC" || true
     if [[ -f "$HOME/.config/hypr/scripts/fix_wallust_contrast.py" && -f "$CACHE_DIR/waybar.css" ]]; then
         python3 "$HOME/.config/hypr/scripts/fix_wallust_contrast.py" "$CACHE_DIR/waybar.css" || true
     fi
 fi
-
-# 2. Cambiar fondo con awww
-awww img "$RANDOM_PIC" --transition-type random --transition-step 90 --transition-fps 60
-
-# 3. Refrescar Waybar (SIGUSR2 recarga CSS sin reiniciar el proceso)
 pkill -SIGUSR2 waybar 2>/dev/null || true
 
-# 4. Actualizar imagen fija para Hyprlock
+# 3. Actualizar imagen fija para Hyprlock
 mkdir -p "$HOME/.cache"
 cp -f "$RANDOM_PIC" "$HOME/.cache/current_wallpaper.jpg"

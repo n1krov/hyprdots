@@ -1,5 +1,5 @@
 # wallust 4.0+ configuration
-backend = "full"
+backend = "thumb"
 palette = "kmeans"
 style = "dark"
 check_contrast = true

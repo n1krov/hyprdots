@@ -82,7 +82,10 @@ return function(programs)
     -- @section: 󰄀 | Capturas (Hyprshot)
     hl.bind("PRINT",                       hl.dsp.exec_cmd("hyprshot -m output -o ~/Pictures/Screenshots")) -- Captura de pantalla completa
     hl.bind(mainMod .. " + PRINT",         hl.dsp.exec_cmd("hyprshot -m window -o ~/Pictures/Screenshots")) -- Captura de ventana activa
-    hl.bind(mainMod .. " + SHIFT + PRINT", hl.dsp.exec_cmd("hyprshot -m region -o ~/Pictures/Screenshots")) -- Captura de región seleccionada
+    -- @group-start: ALT + S · SUPER + SHIFT + Print | Captura de región seleccionada
+    hl.bind("ALT + S",                     hl.dsp.exec_cmd("hyprshot -m region -o ~/Pictures/Screenshots"))
+    hl.bind(mainMod .. " + SHIFT + PRINT", hl.dsp.exec_cmd("hyprshot -m region -o ~/Pictures/Screenshots"))
+    -- @group-end
 
     -- @section: 󰕾 | Audio y Brillo
     -- @group-start: Vol + / Vol - | Subir / bajar volumen (5%)
