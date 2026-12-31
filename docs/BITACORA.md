@@ -5,22 +5,31 @@
 
 ## Estado actual
 
-- **Última actualización:** 2026-12-31 14:06:31 -03
+- **Última actualización:** 2026-12-31 16:53:06 -03
 - **Rama:** `master`
-- **Sincronización:** `origin/master` (adelante: 2, atrás: 0)
+- **Sincronización:** `origin/master` (adelante: 1, atrás: 0)
 
 ## Último commit (`HEAD`)
 
-- **Fecha:** 2026-12-31 14:06:31 -0300
+- **Fecha:** 2026-12-31 16:53:06 -0300
 - **Autor:** n1krov <lautarorobales31@gmail.com>
-- **Asunto:** fix(kitty): mejorar contraste de colores ANSI oscuros en tema Gotham
+- **Asunto:** feat(hyprlock): rediseñar temas Dynamic Glass y RedTeam y corregir v0.9.8
 
 **Archivos tocados:**
 
-- `M` `dot_config/hypr/themes/default/kitty.conf`
+- `M` `dot_config/hypr/conf/keybinds.lua`
+- `M` `dot_config/hypr/hypridle.conf`
+- `M` `dot_config/hypr/hyprlock.conf`
+- `M` `dot_config/hypr/scripts/executable_fix_wallust_contrast.py`
+- `A` `dot_config/hypr/scripts/executable_hyprlock_status.sh`
+- `A` `dot_config/hypr/scripts/executable_lock.sh`
+- `M` `dot_config/hypr/scripts/executable_switch_theme.sh`
+- `M` `dot_config/hypr/themes/default/hyprlock.conf`
+- `M` `dot_config/hypr/themes/hacker/hyprlock.conf`
 
 ## Historial reciente (anteriores a `HEAD`)
 
+- `bafbaab` (2026-12-31) — fix(kitty): mejorar contraste de colores ANSI oscuros en tema Gotham
 - `8da9aa7` (2026-12-31) — fix(kitty,hypr): restaurar config Gotham en tema default y suprimir eventos maximize
 - `83b3c33` (2026-12-31) — feat(hypr): ubicar monitor externo HDMI-A-1 a la izquierda de eDP-1
 - `3c95555` (2026-12-25) — fix(hypr): cambiar atajo de hypr-keys de ALT+K a SUPER+A para evitar conflicto con Neovim
@@ -35,7 +44,6 @@
 - `8d716b4` (2026-12-25) — feat: agregar sistema modular de temas (default y hacker) con selector wofi, CLI hypr-theme y Waybar
 - `21ce9cd` (2026-12-25) — feat: migrar Hyprland a Lua (0.57+), corregir wallust v4, waybar, hyprlock y limpiar obsoletos
 - `3121a41` (2026-12-25) — docs: agregar GEMINI.md, plan de accion, README actualizado y bitacora automatica
-- `da6abf7` (2026-08-30) — actualizacion de configs en hyprdots
 
 ## Documentos en `docs/`
 
@@ -58,7 +66,9 @@
 - `dot_config/hypr/scripts/executable_change_wallpaper.sh`
 - `dot_config/hypr/scripts/executable_fix_wallust_contrast.py`
 - `dot_config/hypr/scripts/executable_gen_hacker_wallpaper.py`
+- `dot_config/hypr/scripts/executable_hyprlock_status.sh`
 - `dot_config/hypr/scripts/executable_keybinds_help.py`
+- `dot_config/hypr/scripts/executable_lock.sh`
 - `dot_config/hypr/scripts/executable_switch_theme.sh`
 - `dot_config/hypr/scripts/executable_waybar_localip.sh`
 - `dot_config/hypr/scripts/executable_waybar_target.sh`

@@ -127,6 +127,49 @@ def best_on_color(bg: tuple[int, int, int]) -> tuple[int, int, int]:
     return dark if contrast_ratio(dark, bg) >= contrast_ratio(light, bg) else light
 
 
+def write_hyprlock_colors(
+    out_path: Path,
+    surface: tuple[int, int, int],
+    text_main: tuple[int, int, int],
+    text_muted: tuple[int, int, int],
+    ui_accent: tuple[int, int, int],
+    ui_urgent: tuple[int, int, int],
+    ui_warn: tuple[int, int, int],
+    ui_ok: tuple[int, int, int],
+) -> None:
+    sr, sg, sb = surface
+    tr, tg, tb = text_main
+    mr, mg, mb = text_muted
+    ar, ag, ab = ui_accent
+    ur, ug, ub = ui_urgent
+    wr, wg, wb = ui_warn
+    okr, okg, okb = ui_ok
+
+    muted_hex = rgb_to_hex(text_muted).lstrip("#")
+    urgent_hex = rgb_to_hex(ui_urgent).lstrip("#")
+    warn_hex = rgb_to_hex(ui_warn).lstrip("#")
+
+    content = "\n".join([
+        "# Autogenerado por fix_wallust_contrast.py (WCAG 2.1) — no editar manualmente",
+        f"$hl_bg_solid    = rgba({sr}, {sg}, {sb}, 1.0)",
+        f"$hl_glass       = rgba({sr}, {sg}, {sb}, 0.72)",
+        f"$hl_glass_input = rgba({sr}, {sg}, {sb}, 0.88)",
+        f"$hl_pill        = rgba({sr}, {sg}, {sb}, 0.82)",
+        f"$hl_border      = rgba({ar}, {ag}, {ab}, 0.55)",
+        f"$hl_accent      = rgba({ar}, {ag}, {ab}, 1.0)",
+        f"$hl_text        = rgba({tr}, {tg}, {tb}, 1.0)",
+        f"$hl_muted       = rgba({mr}, {mg}, {mb}, 1.0)",
+        f"$hl_urgent      = rgba({ur}, {ug}, {ub}, 1.0)",
+        f"$hl_warn        = rgba({wr}, {wg}, {wb}, 1.0)",
+        f"$hl_ok          = rgba({okr}, {okg}, {okb}, 1.0)",
+        f'$hl_placeholder = <span foreground="##{muted_hex}">󰌾  Contraseña...</span>',
+        f'$hl_fail_text   = <span foreground="##{urgent_hex}"><i>󰀨  $FAIL ($ATTEMPTS)</i></span>',
+        f'$hl_check_text  = <span foreground="##{warn_hex}"><i>󰦖  Verificando...</i></span>',
+        "",
+    ])
+    out_path.write_text(content, encoding="utf-8")
+
+
 def normalize_file(path: Path) -> None:
     text = path.read_text(encoding="utf-8")
     # Quitar bloque previo si existe para mantener idempotencia
@@ -193,6 +236,16 @@ def normalize_file(path: Path) -> None:
 
     new_text = cleaned + "\n\n" + "\n".join(lines) + "\n"
     path.write_text(new_text, encoding="utf-8")
+    write_hyprlock_colors(
+        path.parent / "hyprlock.conf",
+        surface=surface,
+        text_main=text_main,
+        text_muted=text_muted,
+        ui_accent=ui_accent,
+        ui_urgent=ui_urgent,
+        ui_warn=ui_warn,
+        ui_ok=ui_ok,
+    )
 
 
 if __name__ == "__main__":

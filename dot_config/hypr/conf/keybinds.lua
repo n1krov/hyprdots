@@ -15,7 +15,7 @@ return function(programs)
     hl.bind("ALT + E",                 hl.dsp.exec_cmd(programs.fileManager)) -- Explorador de archivos (Dolphin)
     hl.bind("ALT + F",                 hl.dsp.exec_cmd(programs.browser)) -- Navegador web (Firefox)
     hl.bind(mainMod .. " + A",         hl.dsp.exec_cmd("~/.config/hypr/scripts/keybinds_help.py")) -- Ver esta guía de atajos (hypr-keys)
-    hl.bind("ALT + L",                 hl.dsp.exec_cmd("sh -c 'if [ -f \"$HOME/.cache/hypr-theme/hyprlock.conf\" ]; then exec hyprlock -c \"$HOME/.cache/hypr-theme/hyprlock.conf\"; else exec hyprlock; fi'")) -- Bloquear pantalla (Hyprlock)
+    hl.bind("ALT + L",                 hl.dsp.exec_cmd("~/.config/hypr/scripts/lock.sh")) -- Bloquear pantalla (Hyprlock)
     hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exit()) -- Salir de Hyprland
 
     -- @section: 󰏘 | Temas, Fondo y Barra
