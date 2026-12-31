@@ -5,25 +5,23 @@
 
 ## Estado actual
 
-- **Última actualización:** 2026-12-31 13:54:16 -03
+- **Última actualización:** 2026-12-31 14:06:31 -03
 - **Rama:** `master`
-- **Sincronización:** `origin/master` (adelante: 1, atrás: 0)
+- **Sincronización:** `origin/master` (adelante: 2, atrás: 0)
 
 ## Último commit (`HEAD`)
 
-- **Fecha:** 2026-12-31 13:54:16 -0300
+- **Fecha:** 2026-12-31 14:06:31 -0300
 - **Autor:** n1krov <lautarorobales31@gmail.com>
-- **Asunto:** fix(kitty,hypr): restaurar config Gotham en tema default y suprimir eventos maximize
+- **Asunto:** fix(kitty): mejorar contraste de colores ANSI oscuros en tema Gotham
 
 **Archivos tocados:**
 
-- `M` `dot_config/hypr/conf/windowrules.lua`
-- `M` `dot_config/hypr/themes/default/hypr.lua`
 - `M` `dot_config/hypr/themes/default/kitty.conf`
-- `M` `dot_config/kitty/kitty.conf`
 
 ## Historial reciente (anteriores a `HEAD`)
 
+- `8da9aa7` (2026-12-31) — fix(kitty,hypr): restaurar config Gotham en tema default y suprimir eventos maximize
 - `83b3c33` (2026-12-31) — feat(hypr): ubicar monitor externo HDMI-A-1 a la izquierda de eDP-1
 - `3c95555` (2026-12-25) — fix(hypr): cambiar atajo de hypr-keys de ALT+K a SUPER+A para evitar conflicto con Neovim
 - `adfa674` (2026-12-25) — perf(wallpaper): acelerar ALT+B (wallust thumb, awww primero, 0.8s) y agregar ALT+S para captura de región
@@ -38,7 +36,6 @@
 - `21ce9cd` (2026-12-25) — feat: migrar Hyprland a Lua (0.57+), corregir wallust v4, waybar, hyprlock y limpiar obsoletos
 - `3121a41` (2026-12-25) — docs: agregar GEMINI.md, plan de accion, README actualizado y bitacora automatica
 - `da6abf7` (2026-08-30) — actualizacion de configs en hyprdots
-- `760943d` (2026-05-14) — add wallust para colores dinamicos en la waybar
 
 ## Documentos en `docs/`
 
