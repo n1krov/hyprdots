@@ -20,3 +20,9 @@ hl.window_rule({
     center = true,
     size   = "980 680",
 })
+
+hl.window_rule({
+    name           = "suppress-maximize-events",
+    match          = { class = ".*" },
+    suppress_event = "maximize",
+})

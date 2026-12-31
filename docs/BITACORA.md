@@ -5,22 +5,26 @@
 
 ## Estado actual
 
-- **Última actualización:** 2026-12-31 13:36:19 -03
+- **Última actualización:** 2026-12-31 13:54:16 -03
 - **Rama:** `master`
-- **Sincronización:** Sin upstream configurado
+- **Sincronización:** `origin/master` (adelante: 1, atrás: 0)
 
 ## Último commit (`HEAD`)
 
-- **Fecha:** 2026-12-31 13:36:19 -0300
+- **Fecha:** 2026-12-31 13:54:16 -0300
 - **Autor:** n1krov <lautarorobales31@gmail.com>
-- **Asunto:** feat(hypr): ubicar monitor externo HDMI-A-1 a la izquierda de eDP-1
+- **Asunto:** fix(kitty,hypr): restaurar config Gotham en tema default y suprimir eventos maximize
 
 **Archivos tocados:**
 
-- `M` `dot_config/hypr/conf/monitors.lua`
+- `M` `dot_config/hypr/conf/windowrules.lua`
+- `M` `dot_config/hypr/themes/default/hypr.lua`
+- `M` `dot_config/hypr/themes/default/kitty.conf`
+- `M` `dot_config/kitty/kitty.conf`
 
 ## Historial reciente (anteriores a `HEAD`)
 
+- `83b3c33` (2026-12-31) — feat(hypr): ubicar monitor externo HDMI-A-1 a la izquierda de eDP-1
 - `3c95555` (2026-12-25) — fix(hypr): cambiar atajo de hypr-keys de ALT+K a SUPER+A para evitar conflicto con Neovim
 - `adfa674` (2026-12-25) — perf(wallpaper): acelerar ALT+B (wallust thumb, awww primero, 0.8s) y agregar ALT+S para captura de región
 - `6712d09` (2026-12-25) — feat(hypr): agregar visor de atajos GTK4/CLI (hypr-keys) con atajo ALT + K
@@ -35,7 +39,6 @@
 - `3121a41` (2026-12-25) — docs: agregar GEMINI.md, plan de accion, README actualizado y bitacora automatica
 - `da6abf7` (2026-08-30) — actualizacion de configs en hyprdots
 - `760943d` (2026-05-14) — add wallust para colores dinamicos en la waybar
-- `c232c76` (2026-05-13) — porqueria de actualizacion de hyprland y sus parametros cagada
 
 ## Documentos en `docs/`
 
