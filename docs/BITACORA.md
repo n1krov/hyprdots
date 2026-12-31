@@ -5,24 +5,23 @@
 
 ## Estado actual
 
-- **Última actualización:** 2026-12-25 22:55:20 -03
+- **Última actualización:** 2026-12-31 13:36:19 -03
 - **Rama:** `master`
 - **Sincronización:** Sin upstream configurado
 
 ## Último commit (`HEAD`)
 
-- **Fecha:** 2026-12-25 22:55:20 -0300
+- **Fecha:** 2026-12-31 13:36:19 -0300
 - **Autor:** n1krov <lautarorobales31@gmail.com>
-- **Asunto:** fix(hypr): cambiar atajo de hypr-keys de ALT+K a SUPER+A para evitar conflicto con Neovim
+- **Asunto:** feat(hypr): ubicar monitor externo HDMI-A-1 a la izquierda de eDP-1
 
 **Archivos tocados:**
 
-- `M` `README.md`
-- `M` `dot_config/hypr/conf/keybinds.lua`
-- `M` `dot_config/hypr/scripts/executable_keybinds_help.py`
+- `M` `dot_config/hypr/conf/monitors.lua`
 
 ## Historial reciente (anteriores a `HEAD`)
 
+- `3c95555` (2026-12-25) — fix(hypr): cambiar atajo de hypr-keys de ALT+K a SUPER+A para evitar conflicto con Neovim
 - `adfa674` (2026-12-25) — perf(wallpaper): acelerar ALT+B (wallust thumb, awww primero, 0.8s) y agregar ALT+S para captura de región
 - `6712d09` (2026-12-25) — feat(hypr): agregar visor de atajos GTK4/CLI (hypr-keys) con atajo ALT + K
 - `1b70b69` (2026-12-25) — fix(waybar): corregir iconos faltantes, unificar estilo Nerd Font y usar Hack Nerd Font Propo
@@ -37,7 +36,6 @@
 - `da6abf7` (2026-08-30) — actualizacion de configs en hyprdots
 - `760943d` (2026-05-14) — add wallust para colores dinamicos en la waybar
 - `c232c76` (2026-05-13) — porqueria de actualizacion de hyprland y sus parametros cagada
-- `6c80441` (2026-05-13) — mg
 
 ## Documentos en `docs/`
 
@@ -65,7 +63,6 @@
 - `dot_config/hypr/scripts/executable_waybar_localip.sh`
 - `dot_config/hypr/scripts/executable_waybar_target.sh`
 - `dot_config/hypr/scripts/executable_waybar_vpn.sh`
-- `dot_config/hypr/scripts/__pycache__/executable_keybinds_help.cpython-314.pyc`
 - `dot_config/hypr/themes/default/dunstrc`
 - `dot_config/hypr/themes/default/hyprlock.conf`
 - `dot_config/hypr/themes/default/hypr.lua`
